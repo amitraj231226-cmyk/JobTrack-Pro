@@ -1,0 +1,27 @@
+<form action="/search">
+    <input type="text" name="q" placeholder="Search company">
+    <button type="submit">Search</button>
+</form>
+
+<hr>
+<h2>Stats</h2>
+
+<p>Applied: {{ applied }}</p>
+<p>Interview: {{ interview }}</p>
+<p>Rejected: {{ rejected }}</p>
+<p>Selected: {{ selected }}</p>
+
+<hr>
+<a href="/logout">Logout</a>
+<hr>
+{% for job in jobs %}
+    <div>
+        <h3>{{ job[2] }}</h3>
+        <p>Role: {{ job[3] }}</p>
+        <p>Status: {{ job[4] }}</p>
+
+        <a href="/edit/{{ job[0] }}">Edit</a>
+        <a href="/delete/{{ job[0] }}">Delete</a>
+    </div>
+    <hr>
+{% endfor %}
